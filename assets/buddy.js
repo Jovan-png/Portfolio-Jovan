@@ -17,6 +17,8 @@ document.querySelectorAll(".row").forEach(row => {
     inactive.inert = true;
     inactive.style.visibility = "hidden";
     destination.scrollIntoView({ block: "nearest" });
+    // That call also scrolls the card sideways, on top of the CSS slide. Undo only that part.
+    row.scrollLeft = 0;
   }
 
   row.classList.add("enhanced");
